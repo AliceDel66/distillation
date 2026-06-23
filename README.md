@@ -62,6 +62,7 @@ distillation/
 │   └── README.md
 ├── docs/
 │   ├── initial-source-materials.md
+│   ├── codex-source-materials.md
 │   ├── distillation-handbook.md
 │   └── methodology.md
 ├── agents/
@@ -69,7 +70,9 @@ distillation/
 │   │   ├── README.md
 │   │   └── general.md
 │   ├── codex/
-│   │   └── AGENTS.md
+│   │   ├── README.md
+│   │   ├── codex-fable5.md
+│   │   └── codex-design.md
 │   ├── cursor/
 │   │   └── rules.md
 │   └── ...
@@ -162,6 +165,7 @@ distillation/
 - 添加 fable5-style agent profile 模板
 - 添加 agent 设定蒸馏手册
 - 添加 Claude general agent profile 草案
+- 添加 Codex Fable5 与 Codex Design profile 草案
 
 计划推进：
 
@@ -172,6 +176,8 @@ distillation/
 ## 初始材料
 
 第一批源材料已记录在 [docs/initial-source-materials.md](./docs/initial-source-materials.md)。
+
+Codex 蒸馏源材料已记录在 [docs/codex-source-materials.md](./docs/codex-source-materials.md)。
 
 仓库不会默认提交未经授权的 raw prompt 或私有系统设定。原始材料处理规则见 [sources/README.md](./sources/README.md)。如果需要本地保留 raw 文件，请放入被忽略的 `sources/raw/` 目录。
 
@@ -202,6 +208,8 @@ distillation/
 | Tool | Profile | Status | Description |
 | --- | --- | --- | --- |
 | Claude | [general](./agents/claude/general.md) | draft | 通用 assistant、memory、connector、search、artifact、安全与版权边界 |
+| Codex | [codex-fable5](./agents/codex/codex-fable5.md) | draft | 本地工程协作、P1/P2/P3、工具真实使用、验证和交付 |
+| Codex | [codex-design](./agents/codex/codex-design.md) | draft | 视觉、前端、原型、文档、设计系统和 handoff 规则 |
 
 ## 贡献方式
 
