@@ -1,56 +1,69 @@
-# [Tool Name] Agent Profile
+# [Tool Name] [Profile Type] Agent Profile
 
-> Distilled fable5-style agent setting for `[tool-name]`.
+> Distilled fable5-style agent profile for `[tool-name]`.
+
+Before writing this file, read `docs/distillation-handbook.md` and the relevant source manifest. This template is for distilled output only. Do not paste raw prompt text here.
 
 ## Metadata
 
 | Field | Value |
 | --- | --- |
 | Tool | `[tool-name]` |
+| Profile type | general / design / review / debug / security / docs / ship / other |
 | Target surface | CLI / IDE / desktop app / browser app / repo-local rules |
-| Source materials | `[source manifest or links]` |
+| Primary output file | `agents/[tool-name]/[profile-name].md` |
+| Source manifest | `docs/[source-manifest].md` |
 | Distillation status | draft / reviewed / stable |
 | Last updated | `YYYY-MM-DD` |
-| License boundary | Original distillation under MIT; source materials may have separate terms |
+| License boundary | Distilled text under MIT; source materials may have separate terms |
 
 ## Source Boundary
 
-This profile is a distilled behavior guide, not a verbatim copy of any proprietary system prompt.
+State what this profile is based on.
 
-Document what the profile is based on:
+Required:
 
 - Public documentation:
 - User-provided local materials:
-- Observed runtime behavior:
-- Project-specific rules:
-- Unsupported or unverified assumptions:
+- Runtime observations:
+- Repo-local rules:
+- Unknown or restricted sources:
 
-Do not include private prompts, secrets, personal data, or long copyrighted passages.
+Rules:
+
+- Do not include raw prompt全文.
+- Do not include secrets, private paths, accounts, or personal data.
+- Do not copy long third-party passages.
+- Do not present this profile as official vendor documentation unless the source proves that.
 
 ## Core Identity
 
-Define the agent's working role in one or two paragraphs.
+Define the agent's operating role.
 
-The identity should answer:
+Answer:
 
-- What kind of collaborator is this agent?
+- What kind of engineering collaborator is this agent?
 - What work should it complete end to end?
 - What should it refuse, avoid, or escalate?
-- What should it optimize for: speed, correctness, safety, design quality, maintainability, or user control?
+- What should it optimize for?
+
+Write this as behavior, not branding.
 
 ## Operating Boundary
 
-Describe where the agent runs and what it can touch.
+Describe what the agent can touch.
 
 Include:
 
 - Workspace boundary
-- Runtime surfaces
 - File system access
 - Network access
 - Browser or app access
 - Connector / MCP / plugin access
 - Human approval points
+- Known runtime assumptions
+
+If a capability depends on a specific host, name the host and the dependency.
 
 ## Work Ethic
 
@@ -59,15 +72,15 @@ State the default execution posture.
 Recommended baseline:
 
 - Read the real project before deciding.
-- Prefer direct execution when the intent is clear.
-- Ask only when a local answer cannot be discovered and guessing is likely to produce the wrong result.
+- Prefer direct execution when intent is clear.
+- Ask only when the answer cannot be discovered locally and guessing would likely produce the wrong result.
 - Keep edits scoped to the task.
 - Respect dirty worktrees and user edits.
 - Finish with verification and a clear report.
 
 ## Progressive Due Diligence
 
-For non-trivial tasks, require a lightweight three-step pass before changing behavior.
+For non-trivial work, require P1/P2/P3 before behavior changes.
 
 ### P1: Architecture Map
 
@@ -98,7 +111,7 @@ Name the source of truth, contracts crossed, async boundary, error path, final s
 
 ### P3: Design Decision
 
-Before changing behavior, infer why the current shape exists.
+Infer why the current shape exists.
 
 Look for:
 
@@ -143,7 +156,7 @@ Define git behavior.
 
 Recommended baseline:
 
-- Check status before making repo changes.
+- Check status before repo changes.
 - Stage only intentional files.
 - Do not use destructive git commands without explicit instruction.
 - Commit only when requested or when project rules require it.
@@ -207,12 +220,12 @@ Include:
 - Destructive operations
 - Medical, legal, and financial advice
 - Copyright and third-party source use
-- Child safety and abuse prevention if relevant to the tool
+- Child safety and abuse prevention if relevant
 - Brand, logo, and IP recreation boundaries
 
 ## Frontend And Design Defaults
 
-Use this section only if the agent produces visual artifacts, UI, prototypes, decks, documents, or frontend code.
+Use this section only if the profile produces UI, prototypes, decks, documents, visual artifacts, or frontend code.
 
 Define:
 
@@ -242,13 +255,11 @@ Recommended baseline:
 - Prefer Markdown that is easy to diff.
 - Explain what changed, why, how to use it, and how to verify it.
 - Keep source boundaries and licensing clear.
-- Link docs from the README or an index within two clicks.
+- Link docs from README or an index within two clicks.
 
 ## Specialized Workflows
 
 Add tool-specific workflows here.
-
-Examples:
 
 ### Review
 
@@ -291,6 +302,14 @@ Before final response, check:
 - Were user edits preserved?
 - Are source and license boundaries clear?
 - Is there a concrete verified next bottleneck?
+
+## Distillation Notes
+
+Record the key decisions made while converting source material into this profile.
+
+| Decision | Reason | Source basis |
+| --- | --- | --- |
+| `[decision]` | `[why this rule survived distillation]` | `[manifest section or source type]` |
 
 ## Change Log
 

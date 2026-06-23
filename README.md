@@ -62,12 +62,14 @@ distillation/
 │   └── README.md
 ├── docs/
 │   ├── initial-source-materials.md
+│   ├── distillation-handbook.md
 │   └── methodology.md
 ├── agents/
+│   ├── claude/
+│   │   ├── README.md
+│   │   └── general.md
 │   ├── codex/
 │   │   └── AGENTS.md
-│   ├── claude-code/
-│   │   └── CLAUDE.md
 │   ├── cursor/
 │   │   └── rules.md
 │   └── ...
@@ -158,10 +160,12 @@ distillation/
 - 添加 MIT License
 - 记录第一批本地源材料 manifest
 - 添加 fable5-style agent profile 模板
+- 添加 agent 设定蒸馏手册
+- 添加 Claude general agent profile 草案
 
 计划推进：
 
-- 建立第一个工具设定样例
+- 建立 Claude design agent profile 草案
 - 增加不同 coding 工具的行为对照表
 - 形成贡献规范和文档审查标准
 
@@ -170,6 +174,12 @@ distillation/
 第一批源材料已记录在 [docs/initial-source-materials.md](./docs/initial-source-materials.md)。
 
 仓库不会默认提交未经授权的 raw prompt 或私有系统设定。原始材料处理规则见 [sources/README.md](./sources/README.md)。如果需要本地保留 raw 文件，请放入被忽略的 `sources/raw/` 目录。
+
+## 蒸馏手册
+
+所有 coding 工具都应按 [docs/distillation-handbook.md](./docs/distillation-handbook.md) 执行蒸馏。这个手册定义了输入包、目录边界、manifest、行为抽取、fable5-style 归一化、质量门槛和 ZCode 执行规范。
+
+如果用智谱 ZCode 执行蒸馏，请先把手册中的“ZCode 任务说明模板”复制给 ZCode，再指定源材料 manifest 和目标输出路径。
 
 ## 如何使用
 
@@ -181,10 +191,17 @@ distillation/
 
 如果你想基于本项目创建自己的 repo-local agent 规则：
 
-1. 从 `templates/` 复制最接近的模板
-2. 删除不适用于你的工具或仓库的部分
-3. 补充你的真实工作流、验证命令和安全边界
-4. 把最终规则放入目标仓库的 `AGENTS.md`、`CLAUDE.md` 或工具指定配置文件
+1. 阅读 [docs/distillation-handbook.md](./docs/distillation-handbook.md)
+2. 从 `templates/` 复制最接近的模板
+3. 删除不适用于你的工具或仓库的部分
+4. 补充你的真实工作流、验证命令和安全边界
+5. 把最终规则放入目标仓库的 `AGENTS.md`、`CLAUDE.md` 或工具指定配置文件
+
+## 已有 Profiles
+
+| Tool | Profile | Status | Description |
+| --- | --- | --- | --- |
+| Claude | [general](./agents/claude/general.md) | draft | 通用 assistant、memory、connector、search、artifact、安全与版权边界 |
 
 ## 贡献方式
 

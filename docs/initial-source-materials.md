@@ -66,8 +66,9 @@
 
 | Target | Output path | Purpose |
 | --- | --- | --- |
+| Distillation handbook | `docs/distillation-handbook.md` | 规定 ZCode、Codex 等工具执行蒸馏时必须遵守的流程 |
 | General fable5 profile template | `templates/fable5-agent-profile.md` | 为所有工具蒸馏提供统一结构 |
-| Claude-style general agent draft | `agents/claude/general.md` | 提炼通用 assistant / coding agent 行为 |
+| Claude-style general agent draft | `agents/claude/general.md` | 提炼通用 assistant / connected-app agent 行为 |
 | Claude-style design agent draft | `agents/claude/design.md` | 提炼设计 artifact agent 行为 |
 | Behavior matrix | `comparisons/fable5-behavior-matrix.md` | 比较不同工具设定的行为维度 |
 

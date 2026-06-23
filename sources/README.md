@@ -14,6 +14,8 @@ sources/raw/
 
 该目录已被 `.gitignore` 忽略，不会默认进入开源仓库。
 
+不要把 raw prompt 放入 `templates/`。`templates/` 只存放本项目原创的输出模板，不能充当原始材料目录。
+
 ## 可以提交什么
 
 可以提交：
@@ -43,3 +45,5 @@ sources/raw/
 - 它在安全、版权、隐私和工具权限上有什么边界
 - 它如何向用户汇报进展、结论和风险
 - 哪些规则来自源材料，哪些是本项目自己的改写
+
+完整执行流程见 [docs/distillation-handbook.md](../docs/distillation-handbook.md)。
