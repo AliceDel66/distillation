@@ -1,0 +1,5 @@
+.DS_Store
+
+# Raw source prompts/materials may contain third-party text, private paths,
+# credentials, or unclear licensing. Keep them local unless explicitly cleared.
+sources/raw/
